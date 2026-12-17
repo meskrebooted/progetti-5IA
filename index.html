@@ -3,140 +3,175 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Progetti 5IA · GitHub</title>
-<meta name="description" content="Progetti 5IA di meskrebooted, aggiornati in automatico da GitHub.">
+<meta name="theme-color" content="#090a0d">
+<title>Progetti 5IA · Mesk</title>
+<meta name="description" content="Progetti 5IA di meskrebooted, aggiornati dai repository GitHub.">
 <style>
-  /* ---------- Tema ---------- */
-  /* Blu, chiaro o scuro in base al dispositivo */
-  :root{
-    --bg:#f6f7f9; --panel:#ffffff; --ink:#0f1722; --muted:#5b6675; --line:#e1e5ea;
-    --accent:#1d4ed8; --accent-soft:#e8eefc;
-    --sw-bg:#f97316; --sw-line:#f97316; --sw-ink:#ffffff; --sw-hover:#ea580c; --sw-hover-ink:#ffffff;
+  :root {
+    color-scheme: dark;
+    --color-bg: #090a0d;
+    --color-surface: #111318;
+    --color-surface-hover: #171a21;
+    --color-text: #f3f4f6;
+    --color-muted: #9a9da7;
+    --color-line: #292c34;
+    --color-accent: #7890ff;
+    --color-accent-hover: #96a7ff;
+    --space-1: .5rem;
+    --space-2: .75rem;
+    --space-3: 1rem;
+    --space-4: 1.5rem;
+    --space-5: 2rem;
+    --space-6: 3rem;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
   }
-  @media (prefers-color-scheme:dark){
-    :root{--bg:#0b0f16; --panel:#121823; --ink:#e8edf4; --muted:#8c98a9; --line:#1f2836; --accent:#6ea0ff; --accent-soft:#16213a;}
+  * { box-sizing: border-box; }
+  body { min-height: 100vh; margin: 0; background: var(--color-bg); color: var(--color-text); font: 15px/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  .wrap { width: min(100% - 3rem, 76rem); margin-inline: auto; }
+  .topbar { height: 4rem; border-bottom: 1px solid var(--color-line); }
+  .topbar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: inline-flex; align-items: center; gap: .65rem; font-size: .9rem; font-weight: 700; letter-spacing: -.025em; text-decoration: none; }
+  .brand-mark { width: .55rem; height: .55rem; border-radius: 2px; background: var(--color-accent); }
+  .top-note { color: var(--color-muted); font: .7rem/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; align-items: end; gap: var(--space-6); padding-block: clamp(3.5rem, 9vw, 6.5rem) var(--space-6); }
+  .eyebrow, .section-kicker { margin: 0 0 var(--space-2); color: var(--color-accent); font: .72rem/1.4 var(--font-mono); letter-spacing: .07em; text-transform: uppercase; }
+  h1 { margin: 0; font-size: clamp(3rem, 7vw, 5.2rem); line-height: .98; font-weight: 650; letter-spacing: -.075em; }
+  .intro { max-width: 39rem; margin: var(--space-3) 0 0; color: var(--color-muted); font-size: 1.02rem; }
+  .hero-aside { padding-left: var(--space-4); border-left: 1px solid var(--color-line); }
+  .aside-label { margin: 0 0 var(--space-2); color: var(--color-muted); font: .7rem/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; }
+  .actions { display: grid; gap: .6rem; }
+  .button { min-height: 2.7rem; display: inline-flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .6rem .85rem; border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text); font: 550 .84rem/1.3 var(--font-body); text-decoration: none; transition: background-color .16s ease, border-color .16s ease, color .16s ease; }
+  .button::after { content: "↗"; color: var(--color-accent); font: .9rem/1 var(--font-mono); }
+  .button:hover { border-color: var(--color-accent); background: var(--color-surface-hover); }
+  .button-primary { border-color: var(--color-accent); background: var(--color-accent); color: #080a10; font-weight: 650; }
+  .button-primary::after { color: #080a10; }
+  .button-primary:hover { border-color: var(--color-accent-hover); background: var(--color-accent-hover); color: #080a10; }
+  main { display: grid; gap: var(--space-6); padding-bottom: 5rem; }
+  .project-section { min-width: 0; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+  .section-heading { display: flex; flex-direction: column; gap: .15rem; }
+  .section-kicker { margin: 0; font-size: .65rem; }
+  .section-head h2 { margin: 0; font-size: 1.2rem; font-weight: 600; letter-spacing: -.025em; }
+  .count { color: var(--color-muted); font: .72rem/1.4 var(--font-mono); white-space: nowrap; }
+  .project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+  .project-card { min-height: 13rem; display: flex; flex-direction: column; padding: var(--space-4); border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-surface); color: inherit; text-decoration: none; transition: border-color .18s ease, background-color .18s ease, transform .18s ease; }
+  .project-card:hover { transform: translateY(-2px); border-color: var(--color-accent); background: var(--color-surface-hover); }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+  .project-number, .card-arrow { color: var(--color-muted); font: .7rem/1.4 var(--font-mono); }
+  .card-arrow { color: var(--color-accent); font-size: 1rem; }
+  .project-card h3 { margin: auto 0 .35rem; padding-top: var(--space-5); font-size: 1.25rem; line-height: 1.25; font-weight: 600; letter-spacing: -.04em; overflow-wrap: anywhere; }
+  .project-card p { margin: 0; color: var(--color-muted); font-size: .9rem; }
+  .card-meta { display: flex; align-items: center; gap: .65rem; margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--color-line); color: var(--color-muted); font: .7rem/1.4 var(--font-mono); }
+  .card-meta .language { color: var(--color-text); }
+  .card-meta .date { margin-left: auto; }
+  .state { margin: 0; padding: var(--space-4); border: 1px solid var(--color-line); border-radius: var(--radius-md); color: var(--color-muted); }
+  footer { padding-block: var(--space-4); border-top: 1px solid var(--color-line); color: var(--color-muted); font-size: .8rem; }
+  @media (max-width: 680px) {
+    .wrap { width: min(100% - 2rem, 76rem); }
+    .hero { grid-template-columns: 1fr; gap: var(--space-4); padding-top: 3.5rem; padding-bottom: 2.5rem; }
+    .hero-aside { max-width: 24rem; padding-left: 0; border-left: 0; }
+    .actions { grid-template-columns: 1fr; }
+    .project-list { grid-template-columns: 1fr; }
+    .project-card { min-height: 11.5rem; }
   }
-
-  /* ---------- Base ---------- */
-  :root{
-    --radius:10px;
-    --font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
   }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
-  .wrap{max-width:60rem;margin:0 auto;padding:0 1.5rem}
-
-  /* ---------- Intestazione ---------- */
-  header{background:var(--panel);border-bottom:1px solid var(--line)}
-  header .wrap{padding-top:4.5rem;padding-bottom:3rem}
-  h1{margin:0 0 1rem;font-size:clamp(2.2rem,6vw,3.5rem);line-height:1.05;font-weight:700;letter-spacing:-.035em}
-  .lead{max-width:36rem;margin:0 0 1.75rem;color:var(--muted);font-size:1.05rem}
-  .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
-  .count{font:.85rem var(--mono);color:var(--muted)}
-
-  .btn,.switch{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1rem;border-radius:8px;
-               font-weight:600;font-size:.95rem;text-decoration:none;
-               transition:background .15s,border-color .15s,color .15s}
-
-  /* Profilo GitHub ed Es Employees: pulsanti neutri */
-  .btn{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-  .btn:hover{border-color:var(--accent);background:var(--accent-soft)}
-
-  /* Passa all'altro sito: pulsante colorato */
-  .switch{border:1px solid var(--sw-line);background:var(--sw-bg);color:var(--sw-ink)}
-  .switch:hover{background:var(--sw-hover);border-color:var(--sw-hover);color:var(--sw-hover-ink)}
-
-  /* ---------- Progetti ---------- */
-  main{padding:3rem 0 5rem}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(18.5rem,1fr));gap:1.25rem;margin:0;padding:0;list-style:none}
-  .card{display:flex;flex-direction:column;height:100%;padding:1.4rem;
-        background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-        color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
-  .card:hover,.card:focus-visible{border-color:var(--accent);transform:translateY(-2px);outline:none}
-  .card:focus-visible{box-shadow:0 0 0 3px var(--accent-soft),0 0 0 4px var(--accent)}
-  .card h2{margin:0 0 .5rem;font-size:1.1rem;line-height:1.3;font-weight:650;letter-spacing:-.01em;word-break:break-word}
-  .card p{flex:1;margin:0 0 1.25rem;color:var(--muted);font-size:.95rem}
-  .meta{display:flex;justify-content:space-between;align-items:center;gap:.75rem;
-        padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
-  .lang{display:inline-flex;align-items:center;gap:.4rem;color:var(--ink);font-weight:550}
-  .lang i{width:.6rem;height:.6rem;border-radius:50%;background:var(--accent)}
-
-  /* ---------- Stati ---------- */
-  .state{padding:3rem 1rem;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius)}
-  .skeleton{height:10rem;border:1px solid var(--line);border-radius:var(--radius);
-            background:linear-gradient(90deg,var(--panel),var(--accent-soft),var(--panel)) 0 0/200% 100%;
-            animation:shimmer 1.4s linear infinite}
-  @keyframes shimmer{to{background-position:-200% 0}}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-  footer{padding:1.5rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <h1>Progetti 5IA</h1>
-    <p class="lead">Una raccolta dei miei lavori più recenti, aggiornata in automatico dai repository GitHub.</p>
-    <div class="actions">
-      <a class="switch" href="https://mesko.altervista.org">Passa al sito Altervista</a>
-      <a class="btn" href="https://github.com/meskrebooted">Profilo GitHub</a>
-      <a class="btn" href="http://192.168.112.207/index.php">Es Employees</a>
-      <a class="btn" href="https://mesko.altervista.org/index.php">Es Nemici Adam ALTERVISTA</a>
-      <span class="count" id="count" aria-live="polite"></span>
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./" aria-label="Progetti 5IA, pagina iniziale"><span class="brand-mark" aria-hidden="true"></span><span>MESK / 5IA</span></a>
+      <span class="top-note">Progetti &amp; repository</span>
+    </div>
+  </div>
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Progetti scolastici · GitHub</p>
+      <h1>Progetti 5IA</h1>
+      <p class="intro">I miei lavori di 5IA, raccolti qui e aggiornati dai repository.</p>
+    </div>
+    <div class="hero-aside">
+      <p class="aside-label">Link utili</p>
+      <nav class="actions" aria-label="Collegamenti principali">
+        <a class="button button-primary" href="https://mesko.altervista.org">Passa al sito Altervista</a>
+        <a class="button" href="https://github.com/meskrebooted">Profilo GitHub</a>
+      </nav>
     </div>
   </div>
 </header>
-
 <main class="wrap">
-  <p class="state" id="notice" hidden></p>
-  <ul class="grid" id="list" aria-label="Elenco progetti">
-    <li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li>
-  </ul>
+  <section class="project-section" aria-labelledby="manual-title">
+    <div class="section-head">
+      <div class="section-heading"><p class="section-kicker">Aggiunti a mano</p><h2 id="manual-title">Progetti aggiunti manualmente</h2></div>
+      <span class="count">02 progetti</span>
+    </div>
+    <ul class="project-list" aria-label="Progetti aggiunti manualmente">
+      <li><a class="project-card" href="http://192.168.112.207/index.php">
+        <span class="card-top"><span class="project-number">MANUALE 01</span><span class="card-arrow" aria-hidden="true">↗</span></span>
+        <h3>Esercizio Employees XAMPP</h3>
+        <p>Versione locale dell’esercizio Employees.</p>
+        <span class="card-meta"><span class="language">XAMPP</span></span>
+      </a></li>
+      <li><a class="project-card" href="https://mesko.altervista.org/index.php">
+        <span class="card-top"><span class="project-number">MANUALE 02</span><span class="card-arrow" aria-hidden="true">↗</span></span>
+        <h3>Esercizio Adam Nemici</h3>
+        <p>Nemici di Adam su Altervista.</p>
+        <span class="card-meta"><span class="language">Altervista</span></span>
+      </a></li>
+    </ul>
+  </section>
+  <section class="project-section" aria-labelledby="github-title">
+    <div class="section-head">
+      <div class="section-heading"><p class="section-kicker">Aggiornati in automatico</p><h2 id="github-title">Progetti da GitHub</h2></div>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+    <p class="state" id="notice" role="status">Carico i progetti…</p>
+    <ul class="project-list" id="list" aria-label="Progetti caricati da GitHub" hidden></ul>
+  </section>
 </main>
-
-<footer><div class="wrap">Dati letti dall'API pubblica di GitHub.</div></footer>
-
+<footer><div class="wrap">Elenco letto dai repository pubblici GitHub.</div></footer>
 <script>
   const USERNAME = "meskrebooted";
-  const FILTRO = "-5IA"; // mostra solo i repo con questo testo nel nome
-
+  const FILTER = "-5IA";
   const list = document.getElementById("list");
   const count = document.getElementById("count");
   const notice = document.getElementById("notice");
+  const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+  const formatDate = value => {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("it-IT", { day: "numeric", month: "short", year: "numeric" });
+  };
 
-  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const date = d => new Date(d).toLocaleDateString("it-IT", {day:"numeric", month:"short", year:"numeric"});
-
-  function showMessage(text) {
-    list.replaceChildren();
-    count.textContent = "";
-    notice.textContent = text;
-    notice.hidden = false;
-  }
-
-  function card(repo) {
-    return `
-      <li><a class="card" href="${esc(repo.html_url)}">
-        <h2>${esc(repo.name)}</h2>
-        <p>${esc(repo.description) || "Nessuna descrizione."}</p>
-        <div class="meta">
-          <span class="lang">${repo.language ? `<i></i>${esc(repo.language)}` : ""}</span>
-          <span>Aggiornato ${date(repo.pushed_at)}</span>
-        </div>
-      </a></li>`;
-  }
-
-  // sort=pushed: dal repo aggiornato più di recente al meno recente
   fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=pushed`)
-    .then(res => { if (!res.ok) throw new Error(res.status); return res.json(); })
-    .then(repos => {
-      const progetti = repos.filter(r => r.name.toLowerCase().includes(FILTRO.toLowerCase()));
-      if (!progetti.length) return showMessage(`Nessun progetto con "${FILTRO}" nel nome, per ora.`);
-      count.textContent = progetti.length + (progetti.length === 1 ? " progetto" : " progetti");
-      list.innerHTML = progetti.map(card).join("");
+    .then(response => { if (!response.ok) throw new Error("GitHub API non disponibile"); return response.json(); })
+    .then(repositories => {
+      const projects = repositories.filter(repo => repo.name.toLowerCase().includes(FILTER.toLowerCase()));
+      if (!projects.length) {
+        notice.textContent = `Non ci sono progetti con “${FILTER}” nel nome.`;
+        return;
+      }
+      count.textContent = `${String(projects.length).padStart(2, "0")} progetti`;
+      list.innerHTML = projects.map((repo, index) => {
+        const date = formatDate(repo.pushed_at);
+        return `<li><a class="project-card" href="${escapeHTML(repo.html_url)}">
+          <span class="card-top"><span class="project-number">GITHUB ${String(index + 1).padStart(2, "0")}</span><span class="card-arrow" aria-hidden="true">↗</span></span>
+          <h3>${escapeHTML(repo.name)}</h3>
+          <p>${escapeHTML(repo.description) || "Descrizione non disponibile."}</p>
+          <span class="card-meta">${repo.language ? `<span class="language">${escapeHTML(repo.language)}</span>` : ""}${date ? `<span class="date">Aggiornato ${date}</span>` : ""}</span>
+        </a></li>`;
+      }).join("");
+      notice.hidden = true;
+      list.hidden = false;
     })
-    .catch(() => showMessage("Impossibile caricare i progetti da GitHub. Ricarica la pagina tra qualche minuto."));
+    .catch(() => { notice.textContent = "Non riesco a leggere GitHub adesso. Riprova tra poco."; });
 </script>
 </body>
 </html>
